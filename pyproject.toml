@@ -1,0 +1,26 @@
+[tool.poetry]
+name = "virtual-accompanist"
+version = "0.1.0"
+description = "Pinch-trigger MIDI clock/beat detector using MediaPipe Hands, OpenCV, and Mido."
+authors = ["Brendan Doshi <brendan.doshi@gmail.com>"]
+readme = "README.md"
+license = "MIT"
+package-mode = false
+
+[tool.poetry.dependencies]
+# Mediapipe wheels support recent Python versions; 3.10–3.12 is a safe range.
+python = ">=3.10,<3.13"
+numpy = "^1.23"
+opencv-python = "^4.7"
+mediapipe = "^0.10.0"
+mido = "^1.2.10"
+# Needed so Mido can talk to real MIDI ports (CoreMIDI on macOS via RtMidi)
+python-rtmidi = "^1.4.9"
+
+[tool.poetry.scripts]
+virtual-accompanist = "virtual_accompanist:main"
+
+[build-system]
+requires = ["poetry-core>=1.8.0"]
+build-backend = "poetry.core.masonry.api"
+
